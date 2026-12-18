@@ -1,10 +1,9 @@
 const root = document.documentElement;
-const dark = matchMedia('(prefers-color-scheme: dark)');
-/** Sync native browser surfaces with the active theme. @returns {void} */
+const preference = matchMedia('(prefers-color-scheme: dark)');
+/** Apply the active platform or OS theme. @returns {void} */
 function syncTheme() {
-  const theme = root.dataset.theme;
-  root.style.colorScheme = theme === 'dark' || (theme !== 'light' && dark.matches) ? 'dark' : 'light';
+  root.classList.toggle('dark-heading', root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && preference.matches));
 }
+preference.addEventListener('change', syncTheme);
+new MutationObserver(syncTheme).observe(root, {attributes: true, attributeFilter: ['data-theme']});
 syncTheme();
-dark.addEventListener('change', syncTheme);
-new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
